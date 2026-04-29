@@ -17,7 +17,7 @@ def get_db():
 @app.route("/")
 def index():
     db = get_db()
-    decks = db.execute("SELECT * FROM decks ORDER BY created_at DESC").fetchone()
+    decks = db.execute("SELECT * FROM decks ORDER BY created_at DESC").fetchall()
     db.close()
     return render_template("index.html", decks=decks)
 
@@ -53,5 +53,4 @@ def create_card(deck_id):
     db.commit()
     db.close()
     return redirect(url_for("view_deck", deck_id=deck_id))
-
 
